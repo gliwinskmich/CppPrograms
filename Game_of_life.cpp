@@ -1,6 +1,6 @@
 #include <iostream>
 #include <cstdlib>
-#include <time.h>
+#include <ctime>
 //#include <curses.h>
 #include <stddef.h>
 #include <random>
@@ -8,6 +8,9 @@
 #include <chrono>
 
 using namespace std;
+
+// prosty automat komorkowy oparty na zalozeniach Johna Conwaya
+// wiecej: https://pl.wikipedia.org/wiki/Gra_w_%C5%BCycie
 
 // function
 
@@ -47,17 +50,18 @@ void draw_tab(char tab[50][50])
 
 void clean()
 {
-    system("CLS");
+   // system("CLS"); - dla Winodws
+    system("clear");
 }
 
 void choice_point(char tab[50][50], int x, int y, int n, int m)
 {
     // x - wsp. pionowa punktu
     // y - wsp. pozioma punktu
-    // n - ilość punktów startowych
-    // m - ilość kroków symulacji
+    // n - liczba punktów startowych
+    // m - liczba kroków symulacji
 
-    cout << "Ilosc punktow, z ktorych bedzie zbudowana struktura: ";
+    cout << "Liczba punktow, z ktorych bedzie zbudowana struktura: ";
     cin >> n;
 
     for (int i = 0; i < n; i++)
@@ -72,7 +76,7 @@ void choice_point(char tab[50][50], int x, int y, int n, int m)
         draw_tab(tab);
     }
     cout << endl
-         << "Ilosc krokow symulacji: ";
+         << "liczba krokow symulacji: ";
     cin >> m;
 }
 

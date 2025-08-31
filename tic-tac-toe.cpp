@@ -1,7 +1,10 @@
 #include <iostream>
 #include <cstdlib>
-#include <time.h>
-//#include <curses.h>
+#include <ctime>
+#include <curses.h>
+
+// Gra w kółko i krzyżyk z funkcją gry single-player. "Intelignecja" komputera w trakcie rozwoju.
+// Gra przygotowana pod systemy Linux (dla Windows należy zmienić argument funkcji system();).
 
 using namespace std;
 
@@ -48,7 +51,7 @@ int sprawdz(int x, int y, int err)
 
     if (x != 1 and x != 2 and x != 3)
     {
-        cout << "Blad! Podano bledna wspolrzedna pionową lub spoza zakresu planszy gry: x =/= <1, 3>." << endl
+        cout << "Blad! Podano bledna wspolrzedna pionowa lub spoza zakresu planszy gry: x =/= <1, 3>." << endl
              << "Wymuszono zakonczenie programu." << endl;
         err = 0;
         return err;
@@ -56,6 +59,7 @@ int sprawdz(int x, int y, int err)
     else
     {
         err = 1;
+        return err;
     }
 
     if (y != 1 and y != 2 and y != 3)
@@ -68,12 +72,14 @@ int sprawdz(int x, int y, int err)
     else
     {
         err = 1;
+        return err;
     }
 }
 
 void wyczysc()
 {
-    system("CLS");
+    // system("CLS"); - dla Windows
+    system("clear");
 }
 
 void ruch_o()
@@ -212,6 +218,9 @@ int konwersja_x(int x, int p)
 
 int main()
 {
+
+srand(time(0));
+int x, y, err, w, p;
     //////////////////////////// przygotowanie pustej planszy
 poczatek_gry:
     char tab[4][4];
@@ -230,7 +239,7 @@ poczatek_gry:
             tab[i][j] = '-';
         }
     }
-    int x, y, err, w, p;
+    
     ////////////////// 1 ruch 1 runda
     wyczysc();
     cout << "Podaj liczbe graczy (1 lub 2): ";

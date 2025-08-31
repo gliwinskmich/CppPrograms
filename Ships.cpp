@@ -1,6 +1,6 @@
 #include <iostream>
 #include <cstdlib>
-#include <time.h>
+#include <ctime>
 //#include <curses.h>
 #include <stddef.h>
 #include <random>
@@ -8,6 +8,8 @@
 #include <chrono>
 
 using namespace std;
+
+// klasyczna gra w statki w trybie single-player
 
 int sprawdz_puste_pola_h(int n, int v, int h, char plansza[11][11], int licznik)
 {
@@ -56,7 +58,7 @@ int sprawdz_wynik(int v, int h, char plansza[11][11], int licznik)
             }
         }
     }
-    return licznik; // jeżeli licznik=20 przeciwnik wygrywa bitwę
+    return licznik; // jezeli licznik=20 przeciwnik wygrywa bitwe
 }
 
 void czekaj(int iMilisekundy)
@@ -68,7 +70,8 @@ void czekaj(int iMilisekundy)
 
 void wyczysc_ekran()
 {
-    system("CLS");
+    // system("CLS"); - dla Windows
+    system("clear");
 }
 
 void rysowanie_komp_n(int n, int v, int h, int wybor, char plansza_2[11][11], int licznik, int a)
@@ -153,7 +156,7 @@ void rysowanie_komp_n(int n, int v, int h, int wybor, char plansza_2[11][11], in
                 goto punkt_1;
             }
         }
-        system("CLS"); // nie będzie czyścić ekranu po wstawaniu nowych statków;
+        wyczysc_ekran();
     }
     /* for (int i=0; i<11; i++) //rysowanie statków konputera - finalnie ta opcja musi być wyłączona aby gracz nie widział planszy przeciwnika
      {
@@ -198,7 +201,8 @@ void rysowanie_komp_1(int n, int v, int h, int wybor, char plansza_2[11][11], in
             }
         } while (v > (11 - n) and v < 0 and h > (11 - n) and h < 0);
 
-        system("CLS"); // nie będzie czyścić ekranu po wstawaniu nowych statków;
+        // nie będzie czyścić ekranu po wstawaniu nowych statków;
+        wyczysc_ekran();
 
         /*for (int i=0; i<11; i++) //rysowanie statków konputera - finalnie ta opcja musi być wyłączona aby gracz nie widział planszy przeciwnika
         {
@@ -250,7 +254,8 @@ void rysowanie_1(int n, int v, int h, char wybor, char plansza_1[11][11], int li
                  << endl;
             goto wprowadzenie;
         }
-        system("CLS");
+
+        wyczysc_ekran();
 
         for (int i = 0; i < 11; i++)
         {
@@ -339,7 +344,8 @@ void rysowanie_n(int n, int v, int h, char wybor, char plansza_1[11][11], int li
                 {
                     plansza_1[v + i][h] = 'O';
                 }
-                system("CLS");
+
+            wyczysc_ekran();
 
                 for (int i = 0; i < 11; i++)
                 {
@@ -367,7 +373,7 @@ void rysowanie_n(int n, int v, int h, char wybor, char plansza_1[11][11], int li
                 {
                     plansza_1[v][h + i] = 'O';
                 }
-                system("CLS");
+                wyczysc_ekran();
 
                 for (int i = 0; i < 11; i++)
                 {
@@ -524,7 +530,7 @@ strzal_g:
     {
         plansza_2[v][h] = 'X';
         plansza_pomoc[v][h] = 'X';
-        system("CLS");
+        wyczysc_ekran();
         rysuj_plansze(plansza_1);
         cout << endl;
         rysuj_plansze(plansza_pomoc);
@@ -540,7 +546,7 @@ strzal_g:
     else if (plansza_2[v][h] == '-')
     {
         plansza_pomoc[v][h] = '+';
-        system("CLS");
+        wyczysc_ekran();
         rysuj_plansze(plansza_1);
         cout << endl;
         rysuj_plansze(plansza_pomoc);
@@ -581,7 +587,7 @@ again:
     {
         plansza_1[v][h] = 'X';
         czekaj(3000);
-        system("CLS");
+        wyczysc_ekran();
         rysuj_plansze(plansza_1);
         cout << endl;
         rysuj_plansze(plansza_pomoc);
@@ -589,7 +595,7 @@ again:
              << "Nasza jednostka zostala trafiona (" << v << ", " << h << "). Spodziewany kolejny atak." << endl;
         if (sprawdz_wynik(v, h, plansza_1, licznik) == 20)
         {
-            system("CLS");
+            wyczysc_ekran();
             rysuj_plansze(plansza_1);
             cout << endl
                  << "Przeciwnik zwyciezyl" << endl
@@ -606,7 +612,7 @@ again:
             if (plansza_1[v][h] == 'O')
             {
                 czekaj(3000);
-                system("CLS");
+                wyczysc_ekran();
                 rysuj_plansze(plansza_1);
                 cout << endl;
                 rysuj_plansze(plansza_pomoc);
@@ -614,7 +620,7 @@ again:
                      << "Nasza jednostka zostala trafiona (" << v << ", " << h << "). Spodziewany kolejny atak." << endl;
                 if (sprawdz_wynik(v, h, plansza_1, licznik) == 20)
                 {
-                    system("CLS");
+                    wyczysc_ekran();
                     rysuj_plansze(plansza_1);
                     cout << endl
                          << "Przeciwnik zwyciezyl" << endl
@@ -633,7 +639,7 @@ again:
             if (plansza_1[v][h] == 'O')
             {
                 czekaj(3000);
-                system("CLS");
+                wyczysc_ekran();
                 rysuj_plansze(plansza_1);
                 cout << endl;
                 rysuj_plansze(plansza_pomoc);
@@ -641,7 +647,7 @@ again:
                      << "Nasza jednostka zostala trafiona (" << v << ", " << h << "). Spodziewany kolejny atak." << endl;
                 if (sprawdz_wynik(v, h, plansza_1, licznik) == 20)
                 {
-                    system("CLS");
+                    wyczysc_ekran();
                     rysuj_plansze(plansza_1);
                     cout << endl
                          << "Przeciwnik zwyciezyl" << endl
@@ -660,7 +666,7 @@ again:
             if (plansza_1[v][h] == 'O')
             {
                 czekaj(3000);
-                system("CLS");
+                wyczysc_ekran();
                 rysuj_plansze(plansza_1);
                 cout << endl;
                 rysuj_plansze(plansza_pomoc);
@@ -668,7 +674,7 @@ again:
                      << "Nasza jednostka zostala trafiona (" << v << ", " << h << "). Spodziewany kolejny atak." << endl;
                 if (sprawdz_wynik(v, h, plansza_1, licznik) == 20)
                 {
-                    system("CLS");
+                    wyczysc_ekran();
                     rysuj_plansze(plansza_1);
                     cout << endl
                          << "Przeciwnik zwyciezyl" << endl
@@ -687,7 +693,7 @@ again:
             if (plansza_1[v][h] == 'O')
             {
                 czekaj(3000);
-                system("CLS");
+                wyczysc_ekran();
                 rysuj_plansze(plansza_1);
                 cout << endl;
                 rysuj_plansze(plansza_pomoc);
@@ -695,7 +701,7 @@ again:
                      << "Nasza jednostka zostala trafiona (" << v << ", " << h << "). Spodziewany kolejny atak." << endl;
                 if (sprawdz_wynik(v, h, plansza_1, licznik) == 20)
                 {
-                    system("CLS");
+                    wyczysc_ekran();
                     rysuj_plansze(plansza_1);
                     cout << endl
                          << "Przeciwnik zwyciezyl" << endl
@@ -714,7 +720,7 @@ again:
             if (plansza_1[v][h] == 'O')
             {
                 czekaj(3000);
-                system("CLS");
+                wyczysc_ekran();
                 rysuj_plansze(plansza_1);
                 cout << endl;
                 rysuj_plansze(plansza_pomoc);
@@ -722,7 +728,7 @@ again:
                      << "Nasza jednostka zostala trafiona (" << v << ", " << h << "). Spodziewany kolejny atak." << endl;
                 if (sprawdz_wynik(v, h, plansza_1, licznik) == 20)
                 {
-                    system("CLS");
+                    wyczysc_ekran();
                     rysuj_plansze(plansza_1);
                     cout << endl
                          << "Przeciwnik zwyciezyl" << endl
@@ -741,7 +747,7 @@ again:
             if (plansza_1[v][h] == 'O')
             {
                 czekaj(3000);
-                system("CLS");
+                wyczysc_ekran();
                 rysuj_plansze(plansza_1);
                 cout << endl;
                 rysuj_plansze(plansza_pomoc);
@@ -749,7 +755,7 @@ again:
                      << "Nasza jednostka zostala trafiona (" << v << ", " << h << "). Spodziewany kolejny atak." << endl;
                 if (sprawdz_wynik(v, h, plansza_1, licznik) == 20)
                 {
-                    system("CLS");
+                    wyczysc_ekran();
                     rysuj_plansze(plansza_1);
                     cout << endl
                          << "Przeciwnik zwyciezyl" << endl
@@ -767,7 +773,7 @@ again:
     {
         plansza_1[v][h] = '+';
         czekaj(3000);
-        system("CLS");
+        wyczysc_ekran();
         rysuj_plansze(plansza_1);
         cout << endl;
         rysuj_plansze(plansza_pomoc);
